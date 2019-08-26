@@ -18,17 +18,17 @@
 * psycopg2>=2.7,<3.0
 
 4. Create docker-compose.yml
-version: '3'
+* version: '3'
 
-services:
-  db:
-    image: postgres
-  web:
-    build: .
-    command: python manage.py runserver 0.0.0.0:8000
-    volumes:
-      - .:/code
-    ports:
-      - "8000:8000"
-    depends_on:
-      - db
+* services:
+*   db:
+*     image: postgres
+*   web:
+*     build: .
+*     command: python manage.py runserver 0.0.0.0:8000
+*     volumes:
+*       - .:/code
+*     ports:
+*       - "8000:8000"
+*     depends_on:
+*       - db
