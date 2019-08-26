@@ -2,33 +2,31 @@
    mkdir mydjangoproject
  
 2. Create a new file called Dockerfile in your project directory.
-    
-* vim Dockerfile   
-* FROM python:3
-* ENV PYTHONUNBUFFERED 1
-* RUN mkdir /code
-* WORKDIR /code
-* COPY requirements.txt /code/
-* RUN pip install -r requirements.txt
-* COPY . /code/
+   - https://github.com/zekelabs/docker-tutorial/blob/master/mydjangoproject/Dockerfile
 
 3. Make requirements.txt
-* vim requirements.txt
-* Django>=2.0,<3.0
-* psycopg2>=2.7,<3.0
+   - https://github.com/zekelabs/docker-tutorial/blob/master/mydjangoproject/requirements.txt
 
 4. Create docker-compose.yml
-version: '3'
+   - https://github.com/zekelabs/docker-tutorial/blob/master/mydjangoproject/docker-compose.yml
 
-services:
-  db:
-    image: postgres
-  web:
-    build: .
-    command: python manage.py runserver 0.0.0.0:8000
-    volumes:
-      - .:/code
-    ports:
-      - "8000:8000"
-    depends_on:
-      - db
+5. Create django project by running docker-compose
+   - sudo docker-compose run web django-admin startproject composeexample .
+
+6. ls -l, should look like this
+   - (base) awantik@zekelabs:~/docker-tutorial/mydjangoproject$ ls -l
+   - total 20
+   - drwxr-xr-x 2 root    root    4096 Aug 26 19:05 composeexample
+   -rw-r--r-- 1 awantik awantik  210 Aug 26 19:01 docker-compose.yml
+   -rw-r--r-- 1 awantik awantik  146 Aug 26 19:00 Dockerfile
+   -rwxr-xr-x 1 root    root     634 Aug 26 19:05 manage.py
+   -rw-r--r-- 1 awantik awantik   36 Aug 26 19:00 requirements.txt
+
+7. Change ownership of new files
+   - sudo chown -R $USER:$USER .
+
+8. Replace database config from settings.py
+   - https://github.com/zekelabs/docker-tutorial/blob/master/mydjangoproject/composeexample/settings.py
+
+9. docker-compose up 
+10. docker-compose down
